@@ -1,0 +1,593 @@
+
+== 01 Rust toolchains (stable 1.97.0; nightly-2026-12-24 for build-std)
+info: syncing channel updates for 1.97.0-x86_64-unknown-linux-gnu
+info: latest update on 2026-07-09 for version 1.97.0 (2d8144b78 2026-07-07)
+info: component rust-std for target wasm32-unknown-unknown is up to date
+
+  1.97.0-x86_64-unknown-linux-gnu unchanged - rustc 1.97.0 (2d8144b78 2026-07-07)
+
+info: syncing channel updates for nightly-2026-12-24-x86_64-unknown-linux-gnu
+info: latest update on 2026-12-24 for version 1.103.0-nightly (9431e4e32 2026-12-23)
+info: component rust-src is up to date
+info: component rust-std for target wasm32-unknown-unknown is up to date
+
+  nightly-2026-12-24-x86_64-unknown-linux-gnu unchanged - rustc 1.103.0-nightly (9431e4e32 2026-12-23)
+
+cargo 1.97.0 (c980f4866 2026-06-30)
+cargo 1.103.0-nightly (09f5d233d 2026-12-22)
+
+== 02 Blood repo at ab18ee01f3da3f569239cd52f31cf7c3fd12e5ab, and Blood 0.0.22
+repo HEAD: ab18ee01f3da3f569239cd52f31cf7c3fd12e5ab (pinned)
+blood 0.0.22 is already installed at /root/.blood/toolchains/v0.0.22
+Set default toolchain to 0.0.22 (/root/.blood/bin/blood)
+
+== 03 binaryen 132 (wasm-opt)
+/home/user/blood-wasm-repro/work/binaryen.tgz: OK
+wasm-opt version 132 (version_132)
+
+== 04a build Blood, all six workloads (stock and --opt z)
+ok: built bench.wasm -> /home/user/blood-wasm-repro/results/modules/blood_stock.wasm
+ok: built bench.wasm -> /home/user/blood-wasm-repro/results/modules/blood_z.wasm
+
+== 04b build Rust, all six workloads
+   Compiling version_check v0.9.5
+   Compiling proc-macro2 v1.0.107
+   Compiling rustversion v1.0.23
+   Compiling quote v1.0.47
+   Compiling typenum v1.20.1
+   Compiling unicode-ident v1.0.27
+   Compiling generic-array v0.14.7
+   Compiling find-msvc-tools v0.1.17
+   Compiling shlex v2.0.1
+   Compiling serde_core v1.0.230
+   Compiling constant_time_eq v0.6.2
+   Compiling cc v1.13.0
+   Compiling zmij v1.0.23
+   Compiling syn v3.0.10
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling serde_json v1.0.157
+   Compiling memchr v2.8.4
+   Compiling serde v1.0.230
+   Compiling cfg-if v1.0.5
+   Compiling digest v0.10.7
+   Compiling blake3 v1.8.9
+   Compiling arrayvec v0.7.9
+   Compiling itoa v1.0.19
+   Compiling sha2 v0.10.9
+   Compiling serde_derive v1.0.230
+   Compiling aho-corasick v1.1.5
+   Compiling bench-wasm-rust v0.0.0 (/home/user/blood-wasm-repro/work/blood/bench/wasm/rust)
+    Finished `release` profile [optimized] target(s) in 8.68s
+   Compiling version_check v0.9.5
+   Compiling rustversion v1.0.23
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling typenum v1.20.1
+   Compiling generic-array v0.14.7
+   Compiling quote v1.0.47
+   Compiling find-msvc-tools v0.1.17
+   Compiling shlex v2.0.1
+   Compiling serde_core v1.0.230
+   Compiling constant_time_eq v0.6.2
+   Compiling cc v1.13.0
+   Compiling zmij v1.0.23
+   Compiling syn v3.0.10
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling serde_json v1.0.157
+   Compiling memchr v2.8.4
+   Compiling cfg-if v1.0.5
+   Compiling serde v1.0.230
+   Compiling digest v0.10.7
+   Compiling arrayvec v0.7.9
+   Compiling blake3 v1.8.9
+   Compiling itoa v1.0.19
+   Compiling sha2 v0.10.9
+   Compiling serde_derive v1.0.230
+   Compiling aho-corasick v1.1.5
+   Compiling bench-wasm-rust v0.0.0 (/home/user/blood-wasm-repro/work/blood/bench/wasm/rust)
+    Finished `release` profile [optimized] target(s) in 8.47s
+   Compiling compiler_builtins v0.1.160 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins)
+   Compiling core v0.0.0 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core)
+   Compiling libc v0.2.191
+   Compiling object v0.39.1
+   Compiling std v0.0.0 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std)
+   Compiling version_check v0.9.5
+   Compiling rustversion v1.0.23
+   Compiling proc-macro2 v1.0.107
+   Compiling generic-array v0.14.7
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.17
+   Compiling serde_core v1.0.230
+   Compiling constant_time_eq v0.6.2
+   Compiling cc v1.13.0
+   Compiling zmij v1.0.23
+   Compiling syn v3.0.10
+   Compiling serde_json v1.0.157
+   Compiling serde v1.0.230
+   Compiling blake3 v1.8.9
+   Compiling serde_derive v1.0.230
+   Compiling rustc-std-workspace-core v1.99.0 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/rustc-std-workspace-core)
+   Compiling alloc v0.0.0 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc)
+   Compiling memchr v2.8.3
+   Compiling unwind v0.0.0 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/unwind)
+   Compiling adler2 v2.0.1
+   Compiling cfg-if v1.0.4
+   Compiling dlmalloc v0.2.14
+   Compiling rustc-demangle v0.1.28
+   Compiling rustc-literal-escaper v0.0.8
+   Compiling rustc-std-workspace-alloc v1.99.0 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/rustc-std-workspace-alloc)
+   Compiling panic_unwind v0.0.0 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/panic_unwind)
+   Compiling panic_abort v0.0.0 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/panic_abort)
+   Compiling gimli v0.34.0
+   Compiling miniz_oxide v0.9.1
+   Compiling hashbrown v0.17.1
+   Compiling std_detect v0.1.5 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std_detect)
+   Compiling addr2line v0.27.1
+   Compiling proc_macro v0.0.0 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/proc_macro)
+   Compiling typenum v1.20.1
+   Compiling cfg-if v1.0.5
+   Compiling memchr v2.8.4
+   Compiling itoa v1.0.19
+   Compiling arrayvec v0.7.9
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling digest v0.10.7
+   Compiling sha2 v0.10.9
+   Compiling aho-corasick v1.1.5
+   Compiling bench-wasm-rust v0.0.0 (/home/user/blood-wasm-repro/work/blood/bench/wasm/rust)
+    Finished `release` profile [optimized] target(s) in 27.44s
+   Compiling compiler_builtins v0.1.160 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins)
+   Compiling core v0.0.0 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core)
+   Compiling libc v0.2.191
+   Compiling object v0.39.1
+   Compiling std v0.0.0 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std)
+   Compiling version_check v0.9.5
+   Compiling rustversion v1.0.23
+   Compiling proc-macro2 v1.0.107
+   Compiling generic-array v0.14.7
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.17
+   Compiling serde_core v1.0.230
+   Compiling constant_time_eq v0.6.2
+   Compiling cc v1.13.0
+   Compiling zmij v1.0.23
+   Compiling syn v3.0.10
+   Compiling serde_json v1.0.157
+   Compiling serde v1.0.230
+   Compiling blake3 v1.8.9
+   Compiling serde_derive v1.0.230
+   Compiling rustc-std-workspace-core v1.99.0 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/rustc-std-workspace-core)
+   Compiling alloc v0.0.0 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc)
+   Compiling unwind v0.0.0 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/unwind)
+   Compiling memchr v2.8.3
+   Compiling adler2 v2.0.1
+   Compiling cfg-if v1.0.4
+   Compiling dlmalloc v0.2.14
+   Compiling rustc-demangle v0.1.28
+   Compiling rustc-literal-escaper v0.0.8
+   Compiling rustc-std-workspace-alloc v1.99.0 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/rustc-std-workspace-alloc)
+   Compiling panic_unwind v0.0.0 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/panic_unwind)
+   Compiling panic_abort v0.0.0 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/panic_abort)
+   Compiling gimli v0.34.0
+   Compiling std_detect v0.1.5 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std_detect)
+   Compiling miniz_oxide v0.9.1
+   Compiling hashbrown v0.17.1
+   Compiling addr2line v0.27.1
+   Compiling proc_macro v0.0.0 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/proc_macro)
+   Compiling typenum v1.20.1
+   Compiling cfg-if v1.0.5
+   Compiling memchr v2.8.4
+   Compiling arrayvec v0.7.9
+   Compiling itoa v1.0.19
+   Compiling aho-corasick v1.1.5
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling digest v0.10.7
+   Compiling sha2 v0.10.9
+   Compiling bench-wasm-rust v0.0.0 (/home/user/blood-wasm-repro/work/blood/bench/wasm/rust)
+    Finished `release` profile [optimized] target(s) in 26.33s
+
+== 04b2 Rust, regex-lite variant (rust-regexlite/: same kernels, regex row uses regex-lite)
+   Compiling version_check v0.9.5
+   Compiling rustversion v1.0.23
+   Compiling proc-macro2 v1.0.107
+   Compiling typenum v1.20.1
+   Compiling unicode-ident v1.0.27
+   Compiling generic-array v0.14.7
+   Compiling quote v1.0.47
+   Compiling find-msvc-tools v0.1.17
+   Compiling serde_core v1.0.230
+   Compiling shlex v2.0.1
+   Compiling constant_time_eq v0.6.2
+   Compiling cc v1.13.0
+   Compiling zmij v1.0.23
+   Compiling syn v3.0.10
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling serde_json v1.0.157
+   Compiling serde v1.0.230
+   Compiling cfg-if v1.0.5
+   Compiling digest v0.10.7
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.4
+   Compiling blake3 v1.8.9
+   Compiling arrayvec v0.7.9
+   Compiling sha2 v0.10.9
+   Compiling serde_derive v1.0.230
+   Compiling regex-lite v0.1.9
+   Compiling bench-wasm-rust v0.0.0 (/home/user/blood-wasm-repro/rust-regexlite)
+    Finished `release` profile [optimized] target(s) in 8.31s
+   Compiling version_check v0.9.5
+   Compiling proc-macro2 v1.0.107
+   Compiling rustversion v1.0.23
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling generic-array v0.14.7
+   Compiling typenum v1.20.1
+   Compiling shlex v2.0.1
+   Compiling serde_core v1.0.230
+   Compiling find-msvc-tools v0.1.17
+   Compiling constant_time_eq v0.6.2
+   Compiling cc v1.13.0
+   Compiling zmij v1.0.23
+   Compiling syn v3.0.10
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling serde_json v1.0.157
+   Compiling serde v1.0.230
+   Compiling cfg-if v1.0.5
+   Compiling digest v0.10.7
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.4
+   Compiling blake3 v1.8.9
+   Compiling arrayvec v0.7.9
+   Compiling sha2 v0.10.9
+   Compiling serde_derive v1.0.230
+   Compiling regex-lite v0.1.9
+   Compiling bench-wasm-rust v0.0.0 (/home/user/blood-wasm-repro/rust-regexlite)
+    Finished `release` profile [optimized] target(s) in 8.06s
+   Compiling compiler_builtins v0.1.160 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins)
+   Compiling core v0.0.0 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core)
+   Compiling libc v0.2.191
+   Compiling object v0.39.1
+   Compiling std v0.0.0 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std)
+   Compiling version_check v0.9.5
+   Compiling proc-macro2 v1.0.107
+   Compiling rustversion v1.0.23
+   Compiling generic-array v0.14.7
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling serde_core v1.0.230
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.17
+   Compiling cc v1.13.0
+   Compiling constant_time_eq v0.6.2
+   Compiling zmij v1.0.23
+   Compiling syn v3.0.10
+   Compiling serde_json v1.0.157
+   Compiling serde v1.0.230
+   Compiling blake3 v1.8.9
+   Compiling serde_derive v1.0.230
+   Compiling rustc-std-workspace-core v1.99.0 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/rustc-std-workspace-core)
+   Compiling alloc v0.0.0 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc)
+   Compiling adler2 v2.0.1
+   Compiling unwind v0.0.0 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/unwind)
+   Compiling cfg-if v1.0.4
+   Compiling memchr v2.8.3
+   Compiling dlmalloc v0.2.14
+   Compiling rustc-demangle v0.1.28
+   Compiling rustc-literal-escaper v0.0.8
+   Compiling rustc-std-workspace-alloc v1.99.0 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/rustc-std-workspace-alloc)
+   Compiling panic_unwind v0.0.0 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/panic_unwind)
+   Compiling panic_abort v0.0.0 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/panic_abort)
+   Compiling gimli v0.34.0
+   Compiling hashbrown v0.17.1
+   Compiling std_detect v0.1.5 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std_detect)
+   Compiling miniz_oxide v0.9.1
+   Compiling addr2line v0.27.1
+   Compiling proc_macro v0.0.0 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/proc_macro)
+   Compiling typenum v1.20.1
+   Compiling cfg-if v1.0.5
+   Compiling memchr v2.8.4
+   Compiling itoa v1.0.19
+   Compiling arrayvec v0.7.9
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling digest v0.10.7
+   Compiling sha2 v0.10.9
+   Compiling regex-lite v0.1.9
+   Compiling bench-wasm-rust v0.0.0 (/home/user/blood-wasm-repro/rust-regexlite)
+    Finished `release` profile [optimized] target(s) in 25.76s
+   Compiling compiler_builtins v0.1.160 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins)
+   Compiling core v0.0.0 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core)
+   Compiling libc v0.2.191
+   Compiling object v0.39.1
+   Compiling std v0.0.0 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std)
+   Compiling version_check v0.9.5
+   Compiling proc-macro2 v1.0.107
+   Compiling rustversion v1.0.23
+   Compiling generic-array v0.14.7
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling serde_core v1.0.230
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.17
+   Compiling constant_time_eq v0.6.2
+   Compiling cc v1.13.0
+   Compiling zmij v1.0.23
+   Compiling syn v3.0.10
+   Compiling serde_json v1.0.157
+   Compiling serde v1.0.230
+   Compiling blake3 v1.8.9
+   Compiling serde_derive v1.0.230
+   Compiling rustc-std-workspace-core v1.99.0 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/rustc-std-workspace-core)
+   Compiling alloc v0.0.0 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc)
+   Compiling memchr v2.8.3
+   Compiling unwind v0.0.0 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/unwind)
+   Compiling adler2 v2.0.1
+   Compiling cfg-if v1.0.4
+   Compiling dlmalloc v0.2.14
+   Compiling rustc-demangle v0.1.28
+   Compiling rustc-literal-escaper v0.0.8
+   Compiling rustc-std-workspace-alloc v1.99.0 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/rustc-std-workspace-alloc)
+   Compiling panic_unwind v0.0.0 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/panic_unwind)
+   Compiling panic_abort v0.0.0 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/panic_abort)
+   Compiling gimli v0.34.0
+   Compiling miniz_oxide v0.9.1
+   Compiling hashbrown v0.17.1
+   Compiling std_detect v0.1.5 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std_detect)
+   Compiling addr2line v0.27.1
+   Compiling proc_macro v0.0.0 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/proc_macro)
+   Compiling typenum v1.20.1
+   Compiling cfg-if v1.0.5
+   Compiling memchr v2.8.4
+   Compiling itoa v1.0.19
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling arrayvec v0.7.9
+   Compiling digest v0.10.7
+   Compiling sha2 v0.10.9
+   Compiling regex-lite v0.1.9
+   Compiling bench-wasm-rust v0.0.0 (/home/user/blood-wasm-repro/rust-regexlite)
+    Finished `release` profile [optimized] target(s) in 21.89s
+
+== 04c no-regex builds (regex kernel removed from the build copy only; restored afterwards)
+regex kernel removed from build copy
+ok: built bench.wasm -> /home/user/blood-wasm-repro/results/modules/blood_nr_stock.wasm
+ok: built bench.wasm -> /home/user/blood-wasm-repro/results/modules/blood_nr_z.wasm
+   Compiling version_check v0.9.5
+   Compiling rustversion v1.0.23
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling typenum v1.20.1
+   Compiling quote v1.0.47
+   Compiling generic-array v0.14.7
+   Compiling find-msvc-tools v0.1.17
+   Compiling shlex v2.0.1
+   Compiling serde_core v1.0.230
+   Compiling constant_time_eq v0.6.2
+   Compiling cc v1.13.0
+   Compiling zmij v1.0.23
+   Compiling syn v3.0.10
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling serde_json v1.0.157
+   Compiling cfg-if v1.0.5
+   Compiling serde v1.0.230
+   Compiling digest v0.10.7
+   Compiling memchr v2.8.4
+   Compiling blake3 v1.8.9
+   Compiling itoa v1.0.19
+   Compiling arrayvec v0.7.9
+   Compiling sha2 v0.10.9
+   Compiling serde_derive v1.0.230
+   Compiling bench-wasm-rust v0.0.0 (/home/user/blood-wasm-repro/work/blood/bench/wasm/rust)
+    Finished `release` profile [optimized] target(s) in 7.79s
+   Compiling version_check v0.9.5
+   Compiling proc-macro2 v1.0.107
+   Compiling rustversion v1.0.23
+   Compiling typenum v1.20.1
+   Compiling quote v1.0.47
+   Compiling generic-array v0.14.7
+   Compiling unicode-ident v1.0.27
+   Compiling find-msvc-tools v0.1.17
+   Compiling serde_core v1.0.230
+   Compiling shlex v2.0.1
+   Compiling cc v1.13.0
+   Compiling constant_time_eq v0.6.2
+   Compiling zmij v1.0.23
+   Compiling syn v3.0.10
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling serde v1.0.230
+   Compiling cfg-if v1.0.5
+   Compiling serde_json v1.0.157
+   Compiling digest v0.10.7
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.4
+   Compiling arrayvec v0.7.9
+   Compiling blake3 v1.8.9
+   Compiling sha2 v0.10.9
+   Compiling serde_derive v1.0.230
+   Compiling bench-wasm-rust v0.0.0 (/home/user/blood-wasm-repro/work/blood/bench/wasm/rust)
+    Finished `release` profile [optimized] target(s) in 7.47s
+   Compiling compiler_builtins v0.1.160 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins)
+   Compiling core v0.0.0 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core)
+   Compiling libc v0.2.191
+   Compiling object v0.39.1
+   Compiling std v0.0.0 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std)
+   Compiling version_check v0.9.5
+   Compiling proc-macro2 v1.0.107
+   Compiling rustversion v1.0.23
+   Compiling generic-array v0.14.7
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling serde_core v1.0.230
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.17
+   Compiling constant_time_eq v0.6.2
+   Compiling cc v1.13.0
+   Compiling zmij v1.0.23
+   Compiling syn v3.0.10
+   Compiling serde_json v1.0.157
+   Compiling serde v1.0.230
+   Compiling blake3 v1.8.9
+   Compiling serde_derive v1.0.230
+   Compiling rustc-std-workspace-core v1.99.0 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/rustc-std-workspace-core)
+   Compiling alloc v0.0.0 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc)
+   Compiling memchr v2.8.3
+   Compiling unwind v0.0.0 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/unwind)
+   Compiling adler2 v2.0.1
+   Compiling cfg-if v1.0.4
+   Compiling dlmalloc v0.2.14
+   Compiling rustc-demangle v0.1.28
+   Compiling rustc-literal-escaper v0.0.8
+   Compiling rustc-std-workspace-alloc v1.99.0 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/rustc-std-workspace-alloc)
+   Compiling panic_unwind v0.0.0 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/panic_unwind)
+   Compiling panic_abort v0.0.0 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/panic_abort)
+   Compiling gimli v0.34.0
+   Compiling std_detect v0.1.5 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std_detect)
+   Compiling miniz_oxide v0.9.1
+   Compiling hashbrown v0.17.1
+   Compiling addr2line v0.27.1
+   Compiling proc_macro v0.0.0 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/proc_macro)
+   Compiling typenum v1.20.1
+   Compiling cfg-if v1.0.5
+   Compiling memchr v2.8.4
+   Compiling itoa v1.0.19
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling digest v0.10.7
+   Compiling arrayvec v0.7.9
+   Compiling sha2 v0.10.9
+   Compiling bench-wasm-rust v0.0.0 (/home/user/blood-wasm-repro/work/blood/bench/wasm/rust)
+    Finished `release` profile [optimized] target(s) in 25.91s
+   Compiling compiler_builtins v0.1.160 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins)
+   Compiling core v0.0.0 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core)
+   Compiling libc v0.2.191
+   Compiling object v0.39.1
+   Compiling std v0.0.0 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std)
+   Compiling version_check v0.9.5
+   Compiling rustversion v1.0.23
+   Compiling proc-macro2 v1.0.107
+   Compiling generic-array v0.14.7
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.17
+   Compiling serde_core v1.0.230
+   Compiling constant_time_eq v0.6.2
+   Compiling cc v1.13.0
+   Compiling zmij v1.0.23
+   Compiling syn v3.0.10
+   Compiling serde_json v1.0.157
+   Compiling serde v1.0.230
+   Compiling blake3 v1.8.9
+   Compiling serde_derive v1.0.230
+   Compiling rustc-std-workspace-core v1.99.0 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/rustc-std-workspace-core)
+   Compiling alloc v0.0.0 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc)
+   Compiling unwind v0.0.0 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/unwind)
+   Compiling cfg-if v1.0.4
+   Compiling memchr v2.8.3
+   Compiling adler2 v2.0.1
+   Compiling dlmalloc v0.2.14
+   Compiling rustc-demangle v0.1.28
+   Compiling rustc-literal-escaper v0.0.8
+   Compiling rustc-std-workspace-alloc v1.99.0 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/rustc-std-workspace-alloc)
+   Compiling panic_unwind v0.0.0 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/panic_unwind)
+   Compiling panic_abort v0.0.0 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/panic_abort)
+   Compiling gimli v0.34.0
+   Compiling std_detect v0.1.5 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std_detect)
+   Compiling miniz_oxide v0.9.1
+   Compiling hashbrown v0.17.1
+   Compiling addr2line v0.27.1
+   Compiling proc_macro v0.0.0 (/root/.rustup/toolchains/nightly-2026-12-24-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/proc_macro)
+   Compiling typenum v1.20.1
+   Compiling cfg-if v1.0.5
+   Compiling memchr v2.8.4
+   Compiling itoa v1.0.19
+   Compiling arrayvec v0.7.9
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling digest v0.10.7
+   Compiling sha2 v0.10.9
+   Compiling bench-wasm-rust v0.0.0 (/home/user/blood-wasm-repro/work/blood/bench/wasm/rust)
+    Finished `release` profile [optimized] target(s) in 21.60s
+sources restored
+
+== 05 duel harness: checksums, imports, name sections, sizes (liveness logged, not fatal)
+ok: blood_stock vs rust_stock
+ok: blood_stock_oz vs rust_stock_oz
+ok: blood_stock vs rust_o3_bstd_imm
+ok: blood_z vs rust_z
+ok: blood_z_oz vs rust_z_oz
+ok: blood_z vs rust_z_bstd_imm
+ok: blood_z_oz vs rust_z_bstd_imm_oz
+ok: blood_nr_stock vs rust_nr_stock
+ok: blood_nr_stock_oz vs rust_nr_stock_oz
+ok: blood_nr_stock vs rust_nr_o3_bstd_imm
+ok: blood_nr_z vs rust_nr_z
+ok: blood_nr_z_oz vs rust_nr_z_oz
+ok: blood_nr_z vs rust_nr_z_bstd_imm
+ok: blood_nr_z_oz vs rust_nr_z_bstd_imm_oz
+ok: blood_stock vs rust_rl_stock
+ok: blood_stock_oz vs rust_rl_stock_oz
+ok: blood_stock vs rust_rl_o3_bstd_imm
+ok: blood_z vs rust_rl_z
+ok: blood_z_oz vs rust_rl_z_oz
+ok: blood_z vs rust_rl_z_bstd_imm
+ok: blood_z_oz vs rust_rl_z_bstd_imm_oz
+
+== 06 size tables
+### All six workloads
+
+gzip: gzip 1.12 (-9 -n)
+
+| build | Blood raw | Blood gzip | Rust raw | Rust gzip | Blood vs Rust (gzip) |
+|---|---:|---:|---:|---:|---:|
+| stock | 231761 | 74366 | 253561 | 95432 | Blood 22.1% smaller |
+| stock + wasm-opt -Oz | 204938 | 66866 | 223631 | 92387 | Blood 27.6% smaller |
+| opt-level 3 + build-std + immediate-abort | 231761 | 74366 | 210478 | 82703 | Blood 10.1% smaller |
+| opt-level z | 190068 | 64506 | 199452 | 74940 | Blood 13.9% smaller |
+| opt-level z + wasm-opt -Oz | 171142 | 59177 | 174564 | 71258 | Blood 17.0% smaller |
+| opt-level z + build-std + immediate-abort | 190068 | 64506 | 154146 | 61265 | Blood 5.3% larger |
+| opt-level z + build-std + immediate-abort + wasm-opt -Oz | 171142 | 59177 | 137983 | 58949 | Blood 0.4% larger |
+
+### Without the regex workload (five workloads)
+
+gzip: gzip 1.12 (-9 -n)
+
+| build | Blood raw | Blood gzip | Rust raw | Rust gzip | Blood vs Rust (gzip) |
+|---|---:|---:|---:|---:|---:|
+| stock | 195257 | 60970 | 112605 | 48044 | Blood 26.9% larger |
+| stock + wasm-opt -Oz | 178190 | 57904 | 105156 | 46920 | Blood 23.4% larger |
+| opt-level 3 + build-std + immediate-abort | 195257 | 60970 | 109250 | 46611 | Blood 30.8% larger |
+| opt-level z | 164062 | 54573 | 88161 | 35290 | Blood 54.6% larger |
+| opt-level z + wasm-opt -Oz | 151549 | 51648 | 79547 | 34336 | Blood 50.4% larger |
+| opt-level z + build-std + immediate-abort | 164062 | 54573 | 69536 | 28796 | Blood 89.5% larger |
+| opt-level z + build-std + immediate-abort + wasm-opt -Oz | 151549 | 51648 | 63157 | 28111 | Blood 83.7% larger |
+
+### Regex row uses regex-lite (six workloads)
+
+gzip: gzip 1.12 (-9 -n)
+
+| build | Blood raw | Blood gzip | Rust raw | Rust gzip | Blood vs Rust (gzip) |
+|---|---:|---:|---:|---:|---:|
+| stock | 231761 | 74366 | 189244 | 78240 | Blood 5.0% smaller |
+| stock + wasm-opt -Oz | 204938 | 66866 | 172614 | 76103 | Blood 12.1% smaller |
+| opt-level 3 + build-std + immediate-abort | 231761 | 74366 | 176552 | 72663 | Blood 2.3% larger |
+| opt-level z | 190068 | 64506 | 147703 | 59817 | Blood 7.8% larger |
+| opt-level z + wasm-opt -Oz | 171142 | 59177 | 132591 | 57965 | Blood 2.1% larger |
+| opt-level z + build-std + immediate-abort | 190068 | 64506 | 116911 | 49389 | Blood 30.6% larger |
+| opt-level z + build-std + immediate-abort + wasm-opt -Oz | 171142 | 59177 | 105843 | 47505 | Blood 24.6% larger |
+
+
+Modules: /home/user/blood-wasm-repro/results/modules
+Logs:    /home/user/blood-wasm-repro/results/duel-*.log
+EXIT=0

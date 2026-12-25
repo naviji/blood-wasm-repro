@@ -1,0 +1,5 @@
+work/
+results/*
+!results/table*.md
+__pycache__/
+*.wasm
